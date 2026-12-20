@@ -37,21 +37,35 @@ npm start
 - 学习报告：展示易错知识点、正确率、最近复习记录和建议。
 - 数据管理：浏览器本地保存，支持 JSON 完整备份和 CSV 错题表导入导出。
 
-## OCR 与 AI 选型
+## OCR 与 AI 服务
 
-首版默认使用演示模式，无需 API Key。正式使用时建议：
+图片识别使用 DeepSeek 视觉模型 `deepseek-flash`，通过服务端代理调用。API Key 只在服务端环境变量 `DEEPSEEK_API_KEY` 中保存，前端不保存任何密钥。
 
-- OCR：百度智能云通用文字识别或腾讯云 OCR，由后端代理调用，前端只上传图片。
-- AI 出题：通义千问 `qwen-plus` 或 DeepSeek，通过后端代理调用，前端不保存密钥。
+本地启动代理：
 
-在“数据与设置”中填写后端代理地址即可切换：
+```bash
+cd /Users/apple/Desktop/xmr/api
+DEEPSEEK_API_KEY=你的密钥 npm start
+```
 
-- OCR 代理：接收 `POST` 表单，字段名为 `image`，返回 JSON，至少包含 `prompt`、`studentAnswer`、`correctAnswer`、`tags`。
+代理默认监听 `http://localhost:8787`，接口为 `POST /api/ocr`，接收 JSON：
+
+```json
+{
+  "image": "data:image/jpeg;base64,...",
+  "grade": "四年级",
+  "textbook": "义务教育教科书（五·四学制）英语四年级上册"
+}
+```
+
+返回 JSON 至少包含 `prompt`、`studentAnswer`、`correctAnswer`、`reason`、`tags`、`semester`、`source`、`note`。
+
+在网页“数据与设置”中把“图片识别模式”设为“DeepSeek 后端代理”，并填写代理地址即可启用。AI 出题仍使用本地规则 + 内置题库，也可另配 AI 代理：
+
 - AI 代理：接收 `POST` JSON，包含 `knowledgePoints`、`wrongQuestions`、`count`，返回题目数组或 `{ "questions": [...] }`。
+- 题目对象支持 `type: "choice" | "fill"`、`prompt`、`options`、`answer`、`explanation`、`tags`。
 
-题目对象支持 `type: "choice" | "fill"`、`prompt`、`options`、`answer`、`explanation`、`tags`。
-
-> 不要在浏览器前端保存 API Key。正式部署时由后端代理保管密钥。
+> 不要在浏览器前端保存任何 API Key。
 
 ## 数据说明
 
