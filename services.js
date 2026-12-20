@@ -5,6 +5,15 @@ window.XMR = window.XMR || {};
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
+  function readFileAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result)); };
+      reader.onerror = function () { reject(new Error('读取图片失败。')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function shuffle(list) {
     var arr = list.slice();
     for (var i = arr.length - 1; i > 0; i--) {
@@ -51,13 +60,19 @@ window.XMR = window.XMR || {};
   async function recognizeQuestion(file, settings) {
     if (!file) throw new Error('请先选择一张错题图片。');
     if (settings.ocrMode === 'custom' && settings.ocrEndpoint) {
-      var formData = new FormData();
-      formData.append('image', file);
-      formData.append('grade', '四年级');
-      formData.append('textbook', '义务教育教科书（五·四学制）英语四年级上册');
-      var response = await fetch(settings.ocrEndpoint, { method: 'POST', body: formData });
-      if (!response.ok) throw new Error('OCR 服务返回 ' + response.status);
-      var result = normalizeOcrResult(await response.json());
+      var image = await readFileAsDataURL(file);
+      var response = await fetch(settings.ocrEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          image: image,
+          grade: '四年级',
+          textbook: '义务教育教科书（五·四学制）英语四年级上册'
+        })
+      });
+      var payload = await response.json().catch(function () { return {}; });
+      if (!response.ok) throw new Error(payload.error || ('OCR 服务返回 ' + response.status));
+      var result = normalizeOcrResult(payload);
       if (!result) throw new Error('OCR 服务未返回可识别的题干。');
       return result;
     }
