@@ -233,7 +233,7 @@
           '<div class="upload-zone" data-action="open-image"><strong>点击选择错题照片</strong><span>识别后会填充右侧表单，仍可手动修改</span></div>' +
           '<div class="preview-wrap ' + (ui.imagePreview ? 'show' : '') + '"><img class="preview-img" src="' + esc(ui.imagePreview) + '" alt="错题图片预览"></div>' +
           '<div style="margin-top:14px"><button type="button" class="btn btn-block" data-action="recognize" ' + (ui.imageFile ? '' : 'disabled') + '>开始识别</button></div>' +
-          '<div class="recommend"><h4>识别服务接入建议</h4><p>演示模式无需配置。正式使用时推荐百度智能云通用文字识别或腾讯云 OCR；在“数据与设置”中填写后端代理地址即可切换。</p></div>' +
+          '<div class="recommend"><h4>识别服务接入建议</h4><p>演示模式无需配置。正式使用通过 DeepSeek 视觉模型识别错题；请在“数据与设置”中填写后端代理地址，API Key 只在服务端保存。</p></div>' +
         '</section>' +
         '<section class="card"><div class="card-head"><h2 class="card-title">2. 核对并保存</h2><span class="card-sub">知识点标签用于生成复习题</span></div>' +
           '<div class="field"><label>题干</label><textarea class="textarea" data-field="prompt" placeholder="例如：He ___ my friend.">' + esc(draft.prompt) + '</textarea></div>' +
@@ -495,14 +495,13 @@
         '<section class="card"><div class="card-head"><h2 class="card-title">OCR 与 AI 服务</h2></div>' +
           '<div class="field"><label>图片识别模式</label><select class="select" data-setting="ocrMode">' +
             '<option value="demo" ' + isSelected('demo', s.ocrMode) + '>演示模式（无需 Key）</option>' +
-            '<option value="custom" ' + isSelected('custom', s.ocrMode) + '>自定义后端代理</option>' +
+            '<option value="custom" ' + isSelected('custom', s.ocrMode) + '>DeepSeek 后端代理</option>' +
           '</select></div>' +
           '<div class="field"><label>OCR 服务偏好</label><select class="select" data-setting="ocrProvider">' +
-            '<option value="baidu" ' + isSelected('baidu', s.ocrProvider) + '>百度智能云 OCR（推荐）</option>' +
-            '<option value="tencent" ' + isSelected('tencent', s.ocrProvider) + '>腾讯云 OCR</option>' +
+            '<option value="deepseek" ' + isSelected('deepseek', s.ocrProvider) + '>DeepSeek 视觉模型（推荐）</option>' +
             '<option value="custom" ' + isSelected('custom', s.ocrProvider) + '>其他服务</option>' +
           '</select></div>' +
-          '<div class="field"><label>OCR 代理地址</label><input class="input" data-setting="ocrEndpoint" value="' + esc(s.ocrEndpoint) + '" placeholder="例如 /api/ocr"></div>' +
+          '<div class="field"><label>OCR 代理地址</label><input class="input" data-setting="ocrEndpoint" value="' + esc(s.ocrEndpoint) + '" placeholder="https://your-api.example.com/api/ocr"></div>' +
           '<div class="field"><label>出题模式</label><select class="select" data-setting="aiMode">' +
             '<option value="rules" ' + isSelected('rules', s.aiMode) + '>仅规则 + 内置题库</option>' +
             '<option value="custom" ' + isSelected('custom', s.aiMode) + '>规则 + AI 代理</option>' +
