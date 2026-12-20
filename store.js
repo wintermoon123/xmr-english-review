@@ -15,7 +15,7 @@ window.XMR = window.XMR || {};
     return {
       role: 'teacher',
       ocrMode: 'demo',
-      ocrProvider: 'baidu',
+      ocrProvider: 'deepseek',
       ocrEndpoint: '',
       aiMode: 'rules',
       aiProvider: 'qwen',
