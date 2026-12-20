@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英语错题巩固站 · 四年级</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">EN</div>
+      <div>
+        <div class="brand-title">英语错题巩固站</div>
+        <div class="brand-subtitle">上海四年级 · 五·四学制英语四年级上册</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="role-switch" role="group" aria-label="模式切换">
+        <button type="button" class="role-btn" data-action="switch-role" data-role="teacher">教师模式</button>
+        <button type="button" class="role-btn" data-action="switch-role" data-role="student">学生模式</button>
+      </div>
+      <div class="avatar">4A</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav id="nav" class="nav" aria-label="主导航"></nav>
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">今日学习建议</div>
+        <p id="sidebarTip">先复习最易错的 2 个知识点，再做 5 道针对练习。</p>
+        <button type="button" class="btn btn-light btn-block" data-action="go-review">开始复习</button>
+      </div>
+      <div class="sidebar-foot">本地保存 · 无需账号</div>
+    </aside>
+
+    <main class="main">
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <input type="file" id="imageInput" accept="image/*" hidden>
+  <input type="file" id="importInput" accept=".json,.csv,application/json,text/csv" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="services.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
